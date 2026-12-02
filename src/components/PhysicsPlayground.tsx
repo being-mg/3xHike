@@ -72,7 +72,7 @@ export default function PhysicsPlayground() {
       const context = render.context;
       const bodies = Composite.allBodies(world);
 
-      context.font = "bold 14px Inter, sans-serif";
+      context.font = "600 13px 'Plus Jakarta Sans', sans-serif";
       context.textAlign = "center";
       context.textBaseline = "middle";
 
@@ -182,21 +182,27 @@ export default function PhysicsPlayground() {
             Matter.Body.scale(clickedBody, 1/1.1, 1/1.1);
           }, 100);
 
-          // Handle specific label clicks
+          // Handle specific label clicks safely without window.open
+          const openHref = (href: string, external = false) => {
+            const link = document.createElement("a");
+            link.href = href;
+            if (external) {
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+            }
+            link.click();
+          };
+
           if (clickedBody.label === "phone number") {
-            const link = document.createElement('a');
-            link.href = "tel:+919140659614";
-            link.click();
+            openHref("tel:+919140659614");
           } else if (clickedBody.label === "email") {
-            const link = document.createElement('a');
-            link.href = "mailto:3xhike@gmail.com";
-            link.click();
+            openHref("mailto:3xhike@gmail.com");
           } else if (clickedBody.label === "insta") {
-            window.open("https://instagram.com/3xhike", "_blank");
+            openHref("https://instagram.com/3xhike", true);
           } else if (clickedBody.label === "what's app") {
-            window.open("https://wa.me/919140659614", "_blank");
+            openHref("https://wa.me/919140659614", true);
           } else if (clickedBody.label === "address") {
-            window.open("https://maps.app.goo.gl/G66bRERuH19HD4FZ8", "_blank");
+            openHref("https://maps.app.goo.gl/G66bRERuH19HD4FZ8", true);
           }
         }
       }

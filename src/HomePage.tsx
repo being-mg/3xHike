@@ -4,7 +4,6 @@ import Navigation from "./components/Navigation";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Services from "./components/Services";
-import Specialists from "./components/Specialists";
 import Trends from "./components/Trends";
 import PhysicsPlayground from "./components/PhysicsPlayground";
 import CustomCursor from "./components/CustomCursor";
@@ -14,17 +13,22 @@ export default function HomePage() {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    lenisRef.current = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    });
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let rafId = 0;
 
-    function raf(time: number) {
-      lenisRef.current?.raf(time);
-      requestAnimationFrame(raf);
+    if (!prefersReducedMotion) {
+      lenisRef.current = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
+
+      const raf = (time: number) => {
+        lenisRef.current?.raf(time);
+        rafId = requestAnimationFrame(raf);
+      };
+
+      rafId = requestAnimationFrame(raf);
     }
-
-    requestAnimationFrame(raf);
 
     const handleMouseMove = (e: MouseEvent) => {
       document.documentElement.style.setProperty("--mouse-x", `${e.clientX}px`);
@@ -33,6 +37,7 @@ export default function HomePage() {
     window.addEventListener("mousemove", handleMouseMove);
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", handleMouseMove);
       lenisRef.current?.destroy();
     };
@@ -48,9 +53,8 @@ export default function HomePage() {
       <div id="about">
         <About />
       </div>
-      <Services />
-      <div id="careers">
-        <Specialists />
+      <div id="services">
+        <Services />
       </div>
       <div className="relative">
         <PhysicsPlayground />

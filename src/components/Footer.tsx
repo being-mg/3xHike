@@ -1,45 +1,92 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import footerStudioBg from "../assets/images/footer_studio_bg_1796136892257.jpg";
 
 export default function Footer() {
+  const [bgFailed, setBgFailed] = useState(false);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <footer className="relative h-screen overflow-hidden bg-black text-white flex items-center justify-center">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0 bg-black/80">
-        <img 
-          src="https://picsum.photos/seed/agency-office/1920/1080" 
-          alt="Office flex" 
-          className="w-full h-full object-cover mix-blend-overlay opacity-30"
-          referrerPolicy="no-referrer"
-        />
+    <footer className="relative min-h-[88vh] overflow-hidden bg-[#050505] text-white flex flex-col justify-between">
+      {/* Bespoke Studio Background with Measured Contrast Scrim */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-br from-neutral-950 via-[#0a0c10] to-black">
+        {!bgFailed && (
+          <img
+            src={footerStudioBg}
+            alt="3xHike creative studio workspace"
+            referrerPolicy="no-referrer"
+            onError={() => setBgFailed(true)}
+            className="w-full h-full object-cover opacity-35"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/70 to-[#050505]/85" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto -mt-20">
-        <h2 className="text-5xl md:text-8xl font-black text-white tracking-tighter uppercase mb-6 md:mb-8 leading-none font-display">
-          Ready to scale<br /> <span className="text-[#00d2ff]">your brand?</span>
-        </h2>
-        
-        <p className="text-xl md:text-2xl text-white/80 font-medium leading-relaxed mb-10 max-w-2xl mx-auto">
-          If your brand deserves more attention, better creatives, and stronger results — 
-          let's build something impossible to ignore.
+      {/* Primary Conversion Centerpiece */}
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 md:px-10 pt-24 pb-16 max-w-4xl mx-auto">
+        <p className="text-xs font-mono text-[#00d2ff] mb-4">
+          Start a Conversation
         </p>
-        
-        <Link to="/strategy-call" className="bg-white text-black hover:bg-black hover:text-white hover:border-[#00d2ff] hover:shadow-[0_0_25px_rgba(0,210,255,0.45)] border border-transparent px-10 py-5 rounded-full text-sm md:text-base font-bold uppercase tracking-wider transition-all inline-block">
+        <h2 className="text-[clamp(2.5rem,6vw,5rem)] font-extrabold text-white tracking-tight mb-6 leading-[0.98] font-display">
+          Ready to scale <span className="text-[#00d2ff]">your brand?</span>
+        </h2>
+
+        <p className="text-base md:text-xl text-white/75 leading-relaxed mb-10 max-w-2xl mx-auto">
+          If your brand deserves sharper creatives, higher-converting paid social, and stronger revenue outcomes — let&apos;s build something impossible to ignore.
+        </p>
+
+        <Link
+          to="/strategy-call"
+          className="bg-white text-black hover:bg-[#00d2ff] px-8 py-4 rounded-md text-sm font-semibold tracking-wide transition-colors duration-150 inline-flex items-center justify-center whitespace-nowrap"
+        >
           Book Your Free Strategy Call
         </Link>
       </div>
 
-      {/* Huge Footer Text */}
-      <div className="absolute bottom-0 left-0 w-full z-10 pointer-events-none select-none overflow-hidden">
-        <h2 
-          className="text-[25vw] font-black tracking-tighter leading-[0.65] whitespace-nowrap text-center opacity-25 md:translate-y-4 translate-y-2 font-display"
-          style={{
-            color: "transparent",
-            WebkitTextStroke: "2px rgba(255, 255, 255, 0.4)",
-          }}
-        >
-          3XHIKE
-        </h2>
+      {/* Quiet Editorial Footer Bar */}
+      <div className="relative z-10 border-t border-white/10 bg-black/50 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-5 md:px-12 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+            <span className="text-base font-extrabold tracking-tight font-display text-white">
+              3xHike
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline text-white/25">·</span>
+            <span className="text-xs text-white/55">
+              Social Media &amp; Performance Creative Agency
+            </span>
+          </div>
+
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5 text-xs text-white/65">
+            <button type="button" onClick={() => scrollToSection("work")} className="hover:text-white transition-colors cursor-pointer">
+              Work
+            </button>
+            <button type="button" onClick={() => scrollToSection("about")} className="hover:text-white transition-colors cursor-pointer">
+              About
+            </button>
+            <button type="button" onClick={() => scrollToSection("services")} className="hover:text-white transition-colors cursor-pointer">
+              Services
+            </button>
+            <button type="button" onClick={() => scrollToSection("trends")} className="hover:text-white transition-colors cursor-pointer">
+              Insights
+            </button>
+          </nav>
+
+          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-white/60">
+            <a href="mailto:3xhike@gmail.com" className="hover:text-[#00d2ff] transition-colors">
+              3xhike@gmail.com
+            </a>
+            <span aria-hidden="true" className="text-white/25">·</span>
+            <a href="tel:+919140659614" className="hover:text-[#00d2ff] transition-colors">
+              +91 91406 59614
+            </a>
+            <span aria-hidden="true" className="text-white/25">·</span>
+            <span className="text-white/40">© 2026 3xHike</span>
+          </div>
+        </div>
       </div>
     </footer>
   );

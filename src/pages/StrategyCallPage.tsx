@@ -80,6 +80,7 @@ export default function StrategyCallPage() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   useEffect(() => {
     lenisRef.current = new Lenis({
@@ -112,6 +113,19 @@ export default function StrategyCallPage() {
 
   // Called when the custom form submits
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneDigits = formValues.phone.replace(/\D/g, "");
+    if (!emailPattern.test(formValues.email.trim())) {
+      e.preventDefault();
+      setValidationError("Please enter a valid work email address.");
+      return;
+    }
+    if (phoneDigits.length < 7) {
+      e.preventDefault();
+      setValidationError("Please enter a valid phone number (at least 7 digits).");
+      return;
+    }
+    setValidationError(null);
     setIsSubmitting(true);
     setSubmittedToIframe(true);
 
@@ -199,45 +213,44 @@ export default function StrategyCallPage() {
       <CustomCursor />
       
       {/* Top Navigation */}
-      <nav className="fixed top-0 left-0 w-full z-50 px-6 md:px-12 py-6 flex justify-between items-center bg-black/75 backdrop-blur-md border-b border-white/5">
-        <Link to="/" className="text-white text-2xl font-black tracking-tighter hover:opacity-80 transition-opacity font-display">
-          3x<span className="text-[#00e5ff]">Hike</span>
+      <nav className="fixed top-0 left-0 w-full z-50 px-5 md:px-10 h-16 flex justify-between items-center bg-black/80 backdrop-blur-md border-b border-white/10">
+        <Link to="/" className="text-white text-lg font-extrabold tracking-tight hover:text-[#00d2ff] transition-colors font-display whitespace-nowrap shrink-0">
+          3xHike
         </Link>
         <div className="flex items-center gap-4">
-          <Link 
-            to="/" 
-            className="text-white/80 hover:text-white text-xs md:text-sm font-bold uppercase tracking-wider px-4 py-1.5 rounded-full border border-white/20 hover:border-[#00e5ff] transition-all"
+          <Link
+            to="/"
+            className="text-white/75 hover:text-white text-xs font-semibold px-4 py-2 rounded-md border border-white/15 hover:border-white/35 transition-colors whitespace-nowrap shrink-0"
           >
-            Close
+            Back to Home
           </Link>
         </div>
       </nav>
 
       {/* Main Container */}
-      <div className="container mx-auto px-4 md:px-10 pt-28 md:pt-36 pb-20 relative z-10">
+      <div className="container mx-auto px-5 md:px-10 pt-28 md:pt-32 pb-20 relative z-10">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
-          
-          {/* Left Side: Editorial & Value Proposition */}
-          <motion.div 
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="w-full lg:w-[45%] lg:sticky lg:top-36"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00e5ff]/10 border border-[#00e5ff]/30 text-[#00e5ff] text-xs font-bold uppercase tracking-widest mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse" />
-              STRATEGY CALL
-            </div>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tighter uppercase leading-[0.92] mb-6 font-display">
-              build something <br />
-              <span className="text-[#00e5ff] drop-shadow-[0_0_25px_rgba(0,229,255,0.4)]">
-                impossible
+          {/* Left Side: Editorial & Value Proposition */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55 }}
+            className="w-full lg:w-[45%] lg:sticky lg:top-28"
+          >
+            <p className="text-xs font-mono text-[#00d2ff] mb-4">
+              Strategy Call · 30-Minute Growth Audit
+            </p>
+
+            <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold tracking-tight leading-[0.96] mb-6 font-display">
+              Build something{" "}
+              <span className="text-[#00d2ff]">
+                impossible to ignore.
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg md:text-xl text-white/80 font-medium leading-relaxed max-w-xl mb-8">
-              Ready to scale? We're selecting ambitious brands ready to turn attention into measurable revenue. Tell us what you're building.
+            <p className="text-base md:text-lg text-white/75 leading-relaxed max-w-xl mb-8">
+              We partner with ambitious brands ready to turn attention into measurable revenue. Share your goals and our strategy team will respond within 24 hours.
             </p>
 
             {/* Strategic Pillars */}
@@ -300,7 +313,7 @@ export default function StrategyCallPage() {
                     Inquiry Received
                   </h2>
                   <p className="text-base md:text-lg text-white/70 max-w-md mx-auto mb-8 leading-relaxed">
-                    Your request has been routed to our strategy team. We will review your brand's growth goals and reach out within 24 hours.
+                    Your request has been routed to our strategy team. We will review your brand&apos;s growth goals and reach out within 24 hours.
                   </p>
                   <button 
                     id="submit-another-inquiry-btn"
@@ -329,14 +342,19 @@ export default function StrategyCallPage() {
                     - Action points to /formResponse
                     - Target points to hidden_iframe so the user stays on the dark 3xHike site
                   */}
-                  <form 
+                  <form
                     id="strategy-inquiry-form"
-                    action={formConfig.actionUrl} 
-                    method="POST" 
-                    target="hidden_iframe" 
+                    action={formConfig.actionUrl}
+                    method="POST"
+                    target="hidden_iframe"
                     onSubmit={handleSubmit}
                     className="space-y-7"
                   >
+                    {validationError && (
+                      <div role="alert" className="px-4 py-3 rounded-lg bg-red-500/10 border border-red-400/30 text-xs font-medium text-red-200">
+                        {validationError}
+                      </div>
+                    )}
                     {/* Email Field */}
                     <div className="flex flex-col gap-1.5">
                       <label className="text-xs font-bold uppercase tracking-wider text-white/80">
